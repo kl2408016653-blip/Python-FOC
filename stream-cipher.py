@@ -1,5 +1,7 @@
 ##nurairene's part :)
 ##AM2408016653
+##actual implementation in project
+##benchmarking is also in here
 
 import time
 import os
@@ -36,11 +38,7 @@ def rc4_crypt(data: bytes, key: bytes) -> bytes:
     keystream = rc4_prga(S_box, len(data))
     return bytes(d ^ k for d, k in zip(data, keystream))
 
-
-##==========================================================
-##         BENCHMARKING MECHANISM FOR RC4 CIPHER
-##==========================================================
-
+##BENCHMARKING MECHANISM FOR RC4 CIPHER
 def run_performance_test(filepath: str, key: bytes):
     """Reads a file, runs it through the cipher, and prints time metrics."""
     if not os.path.exists(filepath):
